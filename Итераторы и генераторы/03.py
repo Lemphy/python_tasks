@@ -2,20 +2,19 @@
 # но принимающий три аргумента: start, stop и step.
 
 class StepIterator:
-    def __init__(self, *arg): # получаем кортеж и смотрим сколько в нем элементов, от этого решаем приоритет аргументов
-        if len(arg) == 1:
-            self.start = 0
-            self.stop = arg[0]
-            self.step = 1
-        elif len(arg) == 2:
-            self.start = arg[0]
-            self.stop = arg[1]
-            self.step = 1
-        elif len(arg) == 3:
-            self.start = arg[0]
-            self.stop = arg[1]
-            self.step = arg[2]
-        else: print('1-3 arguments only!')
+    def __init__(self, *args):
+        assert len(args) >= 1 and len(args) <= 3, 'Конструктор принимает от 1 до 3 параметров'
+        self.start = 0
+        self.step = 1
+        if len(args) == 1:
+            self.stop = args[0]
+        elif len(args) == 2:
+            self.start = args[0]
+            self.stop = args[1]
+        elif len(args) == 3:
+            self.start = args[0]
+            self.stop = args[1]
+            self.step = args[2]
 
     def __iter__(self):
         return self
@@ -27,6 +26,11 @@ class StepIterator:
             return temp
         raise StopIteration
 
-object1 = StepIterator(3,8,2)
-for i in object1:
-    print(i)
+iterator = StepIterator(3,8,2,4)
+while True:
+    try:
+        value = next(iterator)
+    except StopIteration:
+        break
+    else:
+        print(value)
