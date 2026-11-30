@@ -26,7 +26,7 @@ class StepIterator:
             return temp
         raise StopIteration
 
-iterator = StepIterator(3,8,2,4)
+iterator = StepIterator(3,8,2)
 while True:
     try:
         value = next(iterator)
