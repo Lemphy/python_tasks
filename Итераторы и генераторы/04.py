@@ -2,24 +2,23 @@
 # который генерирует первые N чисел Фибоначчи.
 
 class Fibonacci:
-    def __init__(self, max_ = 1):
-        self.counter = 0
-        self.max_ = max_
-        self.x = 0
-        self.y = 1
+    def __init__(self, n: int = 1):
+        self.counter = 1
+        self.n = n
+        self.first = 0
+        self.second = 1
 
     def __iter__(self):
         return self
 
     def __next__(self):
-        if self.counter <= self.max_:
+        if self.counter <= self.n:
             self.counter += 1
-            temp = self.x
-            self.x, self.y = self.y, self.x + self.y
+            temp = self.first
+            self.first, self.second = self.second, self.first + self.second
             return temp
-        else:
-            raise StopIteration
+        raise StopIteration
 
-object1 = Fibonacci(30)
-for i in object1:
-    print(i)
+iterator = Fibonacci(10)
+for i in iterator:
+    print(i, end = ' ')
