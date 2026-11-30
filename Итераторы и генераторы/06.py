@@ -1,20 +1,22 @@
-# «Случайные числа»: Напишите класс RandomIterator, который принимает low, high и count.
-# Он должен выдавать count случайных целых чисел в указанном диапазоне.
+# «Случайные числа»: Напишите класс RandomIterator, который принимает low, high и n.
+# Он должен выдавать n случайных целых чисел в указанном диапазоне.
 import random
 
 class RandomIterator:
-    def __init__(self, low: int, high: int, count: int):
+    def __init__(self, low: int, high: int, n: int):
         self.low = low
         self.high = high
-        self.count = count
+        self.n = n
+        self.counter = 0
 
     def __iter__(self):
         return self
 
     def __next__(self):
-        temp = [random.randint(self.low, self.high) for _ in range(self.count)]
-        return temp
+        if self.counter < self.n:
+            self.counter += 1
+            return random.randint(self.low, self.high)
+        raise StopIteration
 
-object1 = RandomIterator(1, 10, 5)
-for i in object1:
-    print(*i, sep = ', ')
+for value in RandomIterator(3,10,5):
+    print(value)
