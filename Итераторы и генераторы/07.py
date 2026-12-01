@@ -5,35 +5,20 @@ import string
 class AlphabetIterator:
     alphas = string.ascii_uppercase
 
-    def __init__(self, start = None, stop = None):
-        if start is None and stop is None:
-            self.start = start
-            self.stop = stop
-            self.index = 0
-        else:
-            self.start = self.alphas.find(str(start).upper())
-            self.stop = self.alphas.find(str(stop).upper())
-            self.index = self.start
-        self.increment = 1
+    def __init__(self, start: str = 'A', stop: str = 'Z'):
+        self.start = self.alphas.index(start.upper())
+        self.stop = self.alphas.index(stop.upper())
+        assert self.start <= self.stop, 'Первый аргумент не может быть больше другого'
 
     def __iter__(self):
         return self
 
     def __next__(self):
-        if self.start is None and self.stop is None:
-            if self.index < len(self.alphas):
-                temp = self.alphas[self.index]
-                self.index += self.increment
-                return temp
-            raise StopIteration
-        else:
-            if self.index <= self.stop:
-                temp = self.alphas[self.index]
-                self.index += self.increment
-                return temp
-            else:
-                raise StopIteration
+        if self.start <= self.stop:
+            temp = self.start
+            self.start += 1
+            return self.alphas[temp]
+        raise StopIteration
 
-my_object = AlphabetIterator()
-for char in my_object:
-    print(char, end = ' ')
+for i in AlphabetIterator('G', 'P'):
+    print(i)
