@@ -1,23 +1,19 @@
 # «Плоский список»: Создайте класс FlatList, который принимает вложенный список
 # (например, [1, [2, 3], [4, [5]] ]). Реализуйте метод-генератор, который разворачивает его в плоскую структуру.
 
-class FlatList:
-    def __init__(self, lst: list):
-        self.lst = lst
+# «Плоский список»: Создайте класс FlatList, который принимает вложенный список
+# (например, [1, [2, 3], [4, [5]] ]). Реализуйте метод-генератор, который разворачивает его в плоскую структуру.
 
-    def unpack_list(self):
-        for element in self.lst:
+class FlatList:
+    def unpack_list(self, data):
+        for element in data:
             if isinstance(element, list):
-                for el in element:
-                    if isinstance(el, list):
-                        for e in el:
-                            yield e
-                    else:
-                        yield el
+                for value in self.unpack_list(element):
+                    yield value
             else:
                 yield element
 
-obj = FlatList([1, [2, 3], [4, [5]] ])
-for i in obj.unpack_list():
-    print(i, end = ' ')
+obj = FlatList()
+for i in obj.unpack_list([1, [2, 3], [4, [5]] ]):
+    print(i)
 
