@@ -7,8 +7,7 @@ class TrafficLight:
 
     def gen_color(self):
         while True:
-            for i in self.colors:
-                yield i
+            yield from self.colors
 
 obj = TrafficLight()
 for color in obj.gen_color():
